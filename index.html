@@ -50,7 +50,7 @@ async function loadWishes(){
  }else{
  const c=claimed.get(w.id);
  if(purchasedWishIds.has(w.id)){const status=el('p','✓ Purchased');status.className='claimstatus';a.append(status);}
- else if(c){const status=el('p',c===user.id?'✓ Claimed by you':'✓ Claimed by '+(names.get(c)||'another family member'));status.className='claimstatus';a.append(status);if(c===user.id)a.append(btn('Unclaim gift',async()=>{check(await db.from('wishlist_claims').delete().eq('wishlist_id',w.id).eq('claimed_by',user.id));await load()}));}
+ else if(c){const status=el('p',c===user.id?'✓ Claimed by you':'✓ Claimed');status.className='claimstatus';a.append(status);if(c===user.id)a.append(btn('Unclaim gift',async()=>{check(await db.from('wishlist_claims').delete().eq('wishlist_id',w.id).eq('claimed_by',user.id));await load()}));}
  else a.append(btn('🎁 Claim gift',async()=>{
     const {data,error}=await db.auth.getUser();
     if(error)throw error;
