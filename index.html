@@ -1,87 +1,201 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operation Merry My Christmas</title><style>*{box-sizing:border-box}body{margin:0;background:#faf5eb;color:#183e32;font:16px system-ui}header{background:#183e32;color:#fff;text-align:center;padding:28px}main{max-width:900px;margin:auto;padding:18px}section,article{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}button,input,select{font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px;max-width:100%}button{background:#183e32;color:white;cursor:pointer}button.alt{background:#8c293d}small{color:#666}progress{width:100%;accent-color:#37634b}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}h1,h2,h3{margin:8px 0}#msg{white-space:pre-wrap;color:#8c293d}label{display:block}del{color:#777}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operation Merry My Christmas | TEST</title><style>*{box-sizing:border-box}body{margin:0;background:#faf5eb;color:#183e32;font:16px system-ui}header{background:#183e32;color:#fff;text-align:center;padding:28px}main{max-width:900px;margin:auto;padding:18px}section,article{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}button,input,select{font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px;max-width:100%}button{background:#183e32;color:white;cursor:pointer}button.alt{background:#8c293d}small{color:#666}progress{width:100%;accent-color:#37634b}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}h1,h2,h3{margin:8px 0}#msg{white-space:pre-wrap;color:#8c293d}label{display:block}del{color:#777}
 :root{--green:#183e32;--red:#96343e;--gold:#d6b77b}body{background:radial-gradient(ellipse at top,#fffaf0,#eee7da);min-height:100vh}header{padding:34px 16px;background:linear-gradient(135deg,#102e25,#245440);border-bottom:4px solid var(--gold)}header h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,52px);margin:12px}header small{letter-spacing:3px}main{max-width:1100px}section,article{border:1px solid #e9e1d4;box-shadow:0 5px 20px #183e320b}button{border:0;padding:11px 15px}button:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:3px solid #b88b38}input,select{background:#fff;color:var(--green)}.cards{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.cards article{cursor:pointer;margin:0;border-top:3px solid var(--gold)}.cards article button{background:transparent;color:var(--red);padding:5px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stats div{background:white;border-radius:14px;padding:15px;text-align:center}.stats strong{display:block;font-size:clamp(20px,4vw,30px)}nav{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}nav a{color:var(--green);background:white;padding:10px 14px;border-radius:10px;text-decoration:none}a{color:var(--red)}#gifts article{border-left:4px solid var(--gold)}#gifts article.done{border-left-color:#37634b;background:#f7faf6}#gifts del{display:block;font-size:19px;font-weight:600}form{display:flex;flex-wrap:wrap;align-items:center;gap:4px}#signin{display:block}#signin input{display:block;width:100%;margin:6px 0 12px}#login{max-width:450px;margin:30px auto}#countdown{font-size:23px;color:#f4dca6;margin:14px 0 0}#who{font-weight:700;font-size:20px}#msg:not(:empty){background:#fff0ee;padding:12px;border-radius:8px}html{scroll-behavior:smooth}@media(max-width:520px){main{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article{padding:12px}form input,form select{width:100%;margin:3px 0}.stats div{padding:10px 3px}.stats small{font-size:11px}}
-.wishgroup{margin:20px 0;padding:16px;background:#faf7ef;border:1px solid #e9e1d4;border-radius:14px}.wishgroup>h3{font-family:Georgia,serif;font-size:23px}.claimstatus{color:#37634b;font-weight:600}.wishgroup article{margin:10px 0}.wishgroup a{display:inline-block;margin:8px 8px 8px 0}</style></head><body><header><small style="color:#e7ce91">THE FAMILY CHRISTMAS PLANNER</small><h1>🎄 Operation Merry My Christmas</h1><div>Christmas 2026 · Making Christmas magical, together · v2.1</div><div id="countdown"></div></header><main><p id="msg" role="status"></p><section id="login"><h2>Welcome, Santa's helpers</h2><form id="signin"><label>Email <input name="email" type="email" required></label><label>Password <input name="password" type="password" required></label><button>Sign in</button></form></section><div id="app" hidden><div id="who"></div><button id="logout">Sign out</button><button id="refresh">Refresh</button><nav><a href="#summary">🏠 Dashboard</a><a href="#giftsection">🎁 Gifts</a><a href="#wishsection">✨ Wishlists</a><a href="#add">＋ Add gift</a></nav><div class="stats" id="stats"></div><div class="cards" id="summary"></div><section id="giftsection"><h2>🎁 Gift lists</h2><select id="filter" aria-label="Recipient"></select><select id="statusfilter" aria-label="Gift status"><option value="">All statuses</option><option value="wanted">Still needed</option><option value="claimed">Claimed</option><option value="purchased">Purchased</option></select><div id="gifts"></div><h3>Add a gift</h3><form id="add"><input name="recipient" placeholder="Recipient" required><input name="gift_name" placeholder="Gift name" required><input name="price" type="number" min="0" step=".01" placeholder="Price"><input name="shopping_link" type="url" placeholder="Shopping link"><select name="status"><option value="wanted">Wanted</option><option value="purchased">Purchased</option></select><button>Add gift</button></form></section><section id="wishsection"><h2>✨ Personal wishlists</h2><p><small>Claim gifts for other family members. Your own wishlist does not display claim information. Use Refresh to check for new claims.</small></p><form id="wish"><input name="item_name" required placeholder="What would you like?"><input name="estimated_price" type="number" min="0" step=".01" placeholder="Estimated price"><input name="shopping_link" type="url" placeholder="Shopping link"><button>Add to my wishlist</button></form><div id="wishes"></div></section></div></main><script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient(
-  'https://yphmamaglgwhylznknhi.supabase.co',
-  'sb_publishable_KgT2XETD0tXXKUP83sETqg_42MBkzVS'
-);
-const $=id=>document.getElementById(id), msg=t=>$('msg').textContent=t, el=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e}, money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});let member,user,gifts=[],channel;
-function btn(t,fn){let b=el('button',t);b.onclick=()=>run(fn);return b}async function run(fn){try{msg('');await fn()}catch(e){msg(e.message||String(e))}}function check(r){if(r.error)throw r.error;return r.data}function link(parent,url){try{let u=new URL(url);if(!['https:','http:'].includes(u.protocol))return;let a=el('a','Shopping link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';parent.append(a)}catch{}}
-async function update(id,values){check(await db.from('christmas_gifts').update(values).eq('id',id).select('id').single());await load()}
-function render(){let root=$('gifts');root.replaceChildren();let f=$('filter').value, st=$('statusfilter').value;for(let g of gifts.filter(g=>(!f||g.recipient===f)&&(!st||(st==='claimed'?g.claimed_by&&g.status!=='purchased':g.status===st)))){let a=el('article','');if(g.status==='purchased')a.className='done';a.append(el('small',g.recipient),el(g.status==='purchased'?'del':'h3',g.gift_name),el('p',[g.status,g.price==null?'':money(g.price),,g.claimed_by?'Claimed by '+g.claimed_by:''].filter(Boolean).join(' • ')));link(a,g.shopping_link);if(g.status!=='purchased'){if(!g.claimed_by&&g.status==='wanted'&&!g.purchaser)a.append(btn('Claim',async()=>{
-if(g.wishlist_id){
-const r=await db.from('wishlist_claims').insert({wishlist_id:g.wishlist_id,claimed_by:user.id});
-if(r.error?.code==='23505'){await load();throw Error('Someone already claimed this gift.')}
-check(r);
-}else{
-check(await db.from('christmas_gifts').update({claimed_by:member}).eq('id',g.id).eq('status','wanted').is('purchaser',null).is('claimed_by',null).select('id').single());
-}
-await load();
-}));if(g.claimed_by===member&&g.status==='wanted'&&!g.purchaser)a.append(btn('Release claim',async()=>{
-if(g.wishlist_id){
-check(await db.from('wishlist_claims').delete().eq('wishlist_id',g.wishlist_id).eq('claimed_by',user.id).select('wishlist_id').single());
-}else{
-check(await db.from('christmas_gifts').update({claimed_by:null}).eq('id',g.id).eq('claimed_by',member).eq('status','wanted').is('purchaser',null).select('id').single());
-}
-await load();
-}));a.append(btn('Mark purchased',async()=>{let p=prompt('Price paid (leave blank if unknown)',g.price??'');if(p===null)return;if(p!==''&&(!Number.isFinite(Number(p))||Number(p)<0))throw Error('Enter a valid price');await update(g.id,{status:'purchased',purchaser:member,price:p===''?null:Number(p)})}))}else a.append(btn('Mark wanted',()=>update(g.id,{status:'wanted',purchaser:null,claimed_by:null})));a.append(btn('Edit',async()=>{let name=prompt('Gift name',g.gift_name);if(name===null||!name.trim())return;let price=prompt('Price (blank if unknown)',g.price??'');if(price===null)return;if(price!==''&&(!Number.isFinite(Number(price))||Number(price)<0))throw Error('Invalid price');let url=prompt('Shopping link',g.shopping_link??'');if(url===null)return;await update(g.id,{gift_name:name.trim(),price:price===''?null:Number(price),shopping_link:url||null})}),btn('Delete',async()=>{if(confirm('Delete this gift?')){check(await db.from('christmas_gifts').delete().eq('id',g.id).select('id').single());await load()}}));root.append(a)}}
-async function load(){gifts=check(await db.from('christmas_gifts').select('*').eq('gift_year',2026).order('recipient').order('created_at'));let names=[...new Set(gifts.map(g=>g.recipient))], f=$('filter').value;$('filter').replaceChildren(new Option('All recipients',''),...names.map(n=>new Option(n,n)));$('filter').value=names.includes(f)?f:'';$('summary').replaceChildren();let bought=gifts.filter(g=>g.status==='purchased');$('stats').replaceChildren(...[[bought.length,'Purchased'],[gifts.length-bought.length,'Remaining'],[money(bought.reduce((s,g)=>s+Number(g.price||0),0)),'Known spending']].map(([v,l])=>{let d=el('div','');d.append(el('strong',v),el('small',l));return d}));for(let n of names){let gs=gifts.filter(g=>g.recipient===n),p=gs.filter(g=>g.status==='purchased'),a=el('article','');let bar=el('progress','');bar.max=gs.length;bar.value=p.length;a.append(el('h3',n),el('p',`${p.length}/${gs.length} purchased`),bar,el('small',money(p.reduce((s,g)=>s+Number(g.price||0),0))+' known spending'));a.append(btn('View gifts →',()=>{$('filter').value=n;$('statusfilter').value='';render();$('giftsection').scrollIntoView()}));$('summary').append(a)}render();await loadWishes()}
-async function loadWishes(){
- const root=$('wishes');
- const [members,ws,claims]=await Promise.all([
- db.rpc('get_christmas_members').then(check),
- db.from('personal_wishlists').select('*').eq('gift_year',2026).order('created_at').then(check),
- db.from('wishlist_claims').select('wishlist_id,claimed_by').then(check)
- ]);
- const names=new Map(members.map(m=>[m.user_id,m.member_name]));
- const claimed=new Map(claims.map(c=>[c.wishlist_id,c.claimed_by]));
- const purchasedWishIds=new Set(gifts.filter(g=>g.wishlist_id&&g.status==='purchased').map(g=>g.wishlist_id));
- root.replaceChildren();
- const groups=[...members].sort((a,b)=>a.user_id===user.id?-1:b.user_id===user.id?1:a.member_name.localeCompare(b.member_name));
- for(const id of new Set(ws.map(w=>w.owner_id)))if(!names.has(id))groups.push({user_id:id,member_name:'Family member'});
- for(const m of groups){
- const own=m.user_id===user.id, group=el('div','');group.className='wishgroup';
- group.append(el('h3',own?'✨ My wishlist':'🎁 '+m.member_name+"’s wishlist"));
- const items=ws.filter(w=>w.owner_id===m.user_id);
- if(!items.length)group.append(el('small','No wishlist items yet.'));
- for(const w of items){
- const a=el('article','');a.append(el('h3',w.item_name),el('p',w.estimated_price==null?'Price not listed':money(w.estimated_price)));link(a,w.shopping_link);
- if(own){
- a.append(btn('Edit',async()=>{const n=prompt('Wishlist item',w.item_name);if(n===null||!n.trim())return;const p=prompt('Estimated price (blank if unknown)',w.estimated_price??'');if(p===null)return;if(p.trim()!==''&&(!Number.isFinite(Number(p))||Number(p)<0))throw Error('Invalid price');const u=prompt('Shopping link',w.shopping_link??'');if(u===null)return;check(await db.from('personal_wishlists').update({item_name:n.trim(),estimated_price:p.trim()===''?null:Number(p),shopping_link:u||null}).eq('id',w.id).select('id').single());await loadWishes()}));
- a.append(btn('Remove',async()=>{if(confirm('Remove this wishlist item?')){check(await db.from('personal_wishlists').delete().eq('id',w.id));await loadWishes()}}));
- }else{
- const c=claimed.get(w.id);
- if(purchasedWishIds.has(w.id)){const status=el('p','✓ Purchased');status.className='claimstatus';a.append(status);}
- else if(c){const status=el('p',c===user.id?'✓ Claimed by you':'✓ Claimed');status.className='claimstatus';a.append(status);if(c===user.id)a.append(btn('Unclaim gift',async()=>{check(await db.from('wishlist_claims').delete().eq('wishlist_id',w.id).eq('claimed_by',user.id));await load()}));}
- else a.append(btn('🎁 Claim gift',async()=>{
-    const {data,error}=await db.auth.getUser();
-    if(error)throw error;
-    if(!data.user)throw Error('Please sign in again.');
-    if(data.user.id!==user.id)throw Error('Login session mismatch. Please sign out and sign back in.');
-    const current=check(await db.from('christmas_gifts').select('status').eq('wishlist_id',w.id).eq('gift_year',2026));
-    if(current.some(g=>g.status==='purchased')){await load();throw Error('This gift has already been purchased.');}
-    const r=await db.from('wishlist_claims').insert({
-        wishlist_id:w.id,
-        claimed_by:data.user.id
-    });
-    if(r.error?.code==='23505'){
-        await load();
-        throw Error('Someone already claimed this gift.');
-    }
-    if(r.error){
-        alert('Claim failed: '+r.error.message+' ('+r.error.code+')');
-        throw r.error;
-    }
-    await load();
-}));
- }
- group.append(a);
- }
- root.append(group);
- }
-}
+.wishgroup{margin:20px 0;padding:16px;background:#faf7ef;border:1px solid #e9e1d4;border-radius:14px}.wishgroup>h3{font-family:Georgia,serif;font-size:23px}.claimstatus{color:#37634b;font-weight:600}.wishgroup article{margin:10px 0}.wishgroup a{display:inline-block;margin:8px 8px 8px 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tabs button{flex:1}.tabs button[aria-selected="true"]{background:#96343e}.hidden{display:none!important}.notice{background:#fff7df;border-left:4px solid #d6b77b;padding:12px;border-radius:8px}.item{border:1px solid #eee2d0;border-radius:12px;padding:14px;margin:10px 0;background:white}.item p{margin:7px 0}.pill{display:inline-block;border-radius:100px;padding:4px 9px;background:#e9f0e9;font-size:13px;font-weight:600}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{padding:20px;text-align:center;color:#666}form.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}form.stack label{display:block}form.stack input,form.stack select{width:100%;margin:4px 0}.safe{color:#37634b}[hidden]{display:none!important}#msg:empty{display:none}</style></head><body><header><small style="color:#e7ce91">THE FAMILY CHRISTMAS PLANNER · TEST</small><h1>🎄 Operation Merry My Christmas</h1><div>Christmas 2026 · Making Christmas magical, together · TEST review draft</div><div id="countdown"></div></header><main><p id="msg" role="status"></p><section id="login"><h2>Welcome, Santa's helpers</h2><form id="signin" method="post"><label>Email <input name="email" type="email" required disabled autocomplete="email"></label><label>Password <input name="password" type="password" required disabled autocomplete="current-password"></label><button disabled>Sign in</button></form></section><div id="app" hidden><div id="who"></div><button id="logout">Sign out</button><button id="refresh">Refresh</button><section><h2>🎁 Christmas Lists</h2><p class="notice">Your own wishes are private from shopping activity. When shopping, you'll see whether a gift is claimed or purchased, never who claimed or bought it.</p><div class="tabs"><button id="mytab" aria-selected="true">✨ My Wishlist</button><button id="shoptab" aria-selected="false">🎁 Shop for Family</button></div><div id="mine"><h3>My Christmas wishes</h3><form id="wish" class="stack"><label>Gift name<input name="item_name" required maxlength="200" placeholder="What would you like?"></label><label>Estimated price<input name="estimated_price" type="number" min="0" step=".01" placeholder="Optional"></label><label>Shopping link<input name="shopping_link" type="url" placeholder="https://..."></label><button>Add to my wishlist</button></form><div id="wishes"></div></div><div id="shop" class="hidden"><h3>Family shopping</h3><label>Recipient <select id="filter"><option value="">All recipients</option></select></label><label>Status <select id="statusfilter"><option value="">All statuses</option><option value="wanted">Still needed</option><option value="claimed">Claimed</option><option value="purchased">Purchased</option></select></label><div id="gifts"></div><h3>🎁 Add a surprise gift</h3><p><small>Only other family shoppers will see this gift. Landon can receive gifts without a login.</small></p><form id="add" class="stack"><label>Recipient<select name="recipient" id="addrecipient" required></select></label><label>Gift name<input name="gift_name" required maxlength="200"></label><label>Estimated price<input name="price" type="number" min="0" step=".01"></label><label>Shopping link<input name="shopping_link" type="url" placeholder="https://..."></label><button>Add surprise gift</button></form></div></section></div></main><script type="module">
 
-async function start(session){if(channel){await db.removeChannel(channel);channel=null}if(!session){$('app').hidden=true;$('login').hidden=false;$('gifts').replaceChildren();$('wishes').replaceChildren();$('summary').replaceChildren();return}user=session.user;let m=check(await db.from('christmas_members').select('member_name').eq('user_id',user.id).maybeSingle());if(!m){await db.auth.signOut();throw Error('This account is not a Operation Merry My Christmas member.')}member=m.member_name;$('who').textContent='Signed in as '+member;$('login').hidden=true;$('app').hidden=false;await load();channel=db.channel('gift-updates').on('postgres_changes',{event:'*',schema:'public',table:'christmas_gifts'},()=>run(load)).subscribe()}
-$('signin').onsubmit=e=>{e.preventDefault();run(async()=>{let f=new FormData(e.target);let r=check(await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')}));e.target.reset();await start(r.session)})};$('logout').onclick=()=>run(async()=>{check(await db.auth.signOut());await start(null)});$('refresh').onclick=()=>run(load);$('filter').onchange=render;$('statusfilter').onchange=render;$('add').onsubmit=e=>{e.preventDefault();run(async()=>{let f=Object.fromEntries(new FormData(e.target));f.recipient=f.recipient.trim();if(f.recipient.toLowerCase()===member.toLowerCase())throw Error('Use your personal wishlist instead.');f.price=f.price===''?null:Number(f.price);f.purchaser=f.status==='purchased'?member:null;check(await db.from('christmas_gifts').insert(f));e.target.reset();await load()})};$('wish').onsubmit=e=>{e.preventDefault();run(async()=>{let f=Object.fromEntries(new FormData(e.target));f.estimated_price=f.estimated_price===''?null:Number(f.estimated_price);f.owner_id=user.id;f.gift_year=2026;check(await db.from('personal_wishlists').insert(f));e.target.reset();await load()})};function countdown(){let now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),days=Math.max(0,Math.ceil((Date.UTC(2026,11,25)-today)/86400000));$('countdown').textContent=days?days+' days until Christmas ✦':'Merry Christmas! ✦'}countdown();setInterval(countdown,60000);run(async()=>start(check(await db.auth.getSession()).session));
+const REVIEW_ONLY=false; // Change only with separate isolated TEST deployment approval.
+const TEST_URL='https://yphmamaglgwhylznknhi.supabase.co', TEST_KEY='sb_publishable_KgT2XETD0tXXKUP83sETqg_42MBkzVS';
+const TEST_SITE='https://evelyn-s11211.github.io', TEST_PATH='/Operation-Merry-Christmas-TEST/', YEAR=2026;
+const $=id=>document.getElementById(id), msg=t=>{$('msg').textContent=t||''};
+const h=(tag,t='')=>{const e=document.createElement(tag);e.textContent=t;return e};
+const clean=s=>String(s??'').trim(), norm=s=>clean(s).toLowerCase();
+const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});
+let db, context=null, authBusy=null;
+const active=c=>!!c&&c===context;
+const controls=(id,off)=>{for(const el of $(id).elements)el.disabled=off};
+const authOK=({error})=>{if(error)throw Error('Authentication request was not confirmed.')};
+function tab(own){$('mine').classList.toggle('hidden',!own);$('shop').classList.toggle('hidden',own);$('mytab').setAttribute('aria-selected',own);$('shoptab').setAttribute('aria-selected',!own)}
+function clear(){
+ $('app').hidden=true;$('login').hidden=false;$('who').textContent='';
+ for(const id of ['wishes','gifts'])$(id).replaceChildren();
+ $('filter').replaceChildren(new Option('All recipients',''));
+ $('addrecipient').replaceChildren(new Option('Choose recipient',''));
+ $('statusfilter').value='';$('wish').reset();$('add').reset();tab(true);
+}
+function url(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u:null}catch{return null}}
+function fields(name,price,link){
+ const n=clean(name),p=clean(price),v=p===''?null:Number(p),l=clean(link);
+ if(!n||n.length>200)throw Error('Enter a gift name from 1 to 200 characters.');
+ if(v!==null&&(!Number.isFinite(v)||v<0||v>100000||!/^\d+(\.\d{1,2})?$/.test(p)))throw Error('Enter a valid estimate with up to two decimal places.');
+ if(l&&(!url(l)||l.length>2048))throw Error('Enter an http or https shopping link without embedded credentials.');
+ return {p_name:n,p_price:v,p_link:l||null};
+}
+function shoppingLink(card,s){
+ const u=url(s);if(!u)return;
+ const a=h('a','Shopping link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
+}
+// Pin requests to the session that started them; discard old responses.
+async function rpc(c,name,args={}){
+ if(!active(c))throw Error('This session has ended.');
+ const r=await fetch(TEST_URL+'/rest/v1/rpc/'+name,{method:'POST',cache:'no-store',credentials:'omit',
+   headers:{apikey:TEST_KEY,Authorization:'Bearer '+c.token,'Content-Type':'application/json'},
+   body:JSON.stringify(args),signal:c.controller.signal});
+ if(!active(c))throw Error('This session has ended.');
+ if(!r.ok)throw Error('TEST did not confirm the request. Refresh before retrying.');
+ if(r.status===204)return null;
+ const body=await r.text();
+ if(!active(c))throw Error('This session has ended.');
+ return body?JSON.parse(body):null;
+}
+function button(c,text,fn){
+ const b=h('button',text);b.type='button';b.disabled=c.busy||!c.ready;
+ b.onclick=()=>{if(active(c)&&!c.busy&&c.ready)Promise.resolve().then(fn).catch(e=>{if(active(c))msg(e.message)})};
+ return b;
+}
+function renderMine(c){
+ const root=$('wishes');root.replaceChildren();
+ if(!c.mine.length)root.append(h('p',c.ready?'No wishes yet. Add your first one!':'Loading your wishes…'));
+ for(const w of c.mine){
+   const card=h('article');card.className='item';card.append(h('h3',w.item_name));
+   if(w.estimated_price!=null)card.append(h('p','Estimate: '+money(w.estimated_price)));
+   shoppingLink(card,w.shopping_link);
+   card.append(button(c,'Edit',async()=>{
+     const name=prompt('Wish name',w.item_name);if(name===null)return;
+     const price=prompt('Estimated price (blank for unknown)',w.estimated_price??'');if(price===null)return;
+     const link=prompt('Shopping link',w.shopping_link??'');if(link===null)return;
+     await mutate(c,'christmas_test_edit_wish',{p_id:w.id,...fields(name,price,link)});
+   }));
+   root.append(card);
+ }
+}
+function renderShop(c){
+ const root=$('gifts');root.replaceChildren();const person=$('filter').value,state=$('statusfilter').value,seen=new Map();
+ for(const g of c.shop){
+   if(norm(g.recipient)===norm(c.name))continue;
+   const k=g.wishlist_id?'wish:'+g.gift_year+':'+g.wishlist_id:'gift:'+g.id;
+   seen.set(k,seen.has(k)?null:g);
+ }
+ const items=[...seen.values()].filter(g=>g&&(!person||g.recipient===person)&&(!state||g.state===state));
+ if(!items.length)root.append(h('p',c.ready?'No gifts match this filter.':'Loading family shopping…'));
+ for(const g of items){
+   const s=['wanted','claimed','purchased'].includes(g.state)?g.state:'unavailable', mine=g.claimed_by_me===true;
+   const label=s==='purchased'?'Purchased':s==='wanted'?'Still needed':s==='claimed'?(mine?'Claimed by you':'Claimed'):'Unavailable';
+   const card=h('article');card.className='item';card.append(h('small',g.recipient),h('h3',g.gift_name),h('p',label));
+   if((s==='wanted'||s==='claimed')&&g.estimated_price!=null)card.append(h('p','Estimate: '+money(g.estimated_price)));
+   shoppingLink(card,g.shopping_link);
+   if(s==='wanted')card.append(button(c,'Claim gift',()=>mutate(c,'christmas_test_claim',{p_gift:g.id})));
+   if(s==='claimed'&&mine)card.append(button(c,'Release claim',()=>mutate(c,'christmas_test_release',{p_gift:g.id})));
+   if(s==='wanted'||(s==='claimed'&&mine))card.append(button(c,'Mark purchased',async()=>{
+     if(confirm('Mark this gift as purchased?'))await mutate(c,'christmas_test_purchase',{p_gift:g.id});
+   }));
+   root.append(card);
+ }
+}
+function render(c){
+ if(!active(c))return;
+ renderMine(c);renderShop(c);
+ controls('wish',c.busy||!c.ready);controls('add',c.busy||!c.ready);$('refresh').disabled=c.busy||c.initializing===true;
+}
+async function load(c){
+ const epoch=++c.read;
+ const [mine,shop,directory]=await Promise.all([rpc(c,'christmas_test_my_wishes'),rpc(c,'christmas_test_shop'),rpc(c,'christmas_test_recipients')]);
+ if(!active(c)||epoch!==c.read)return;
+ if(![mine,shop,directory].every(Array.isArray))throw Error('Unexpected TEST response. Try Refresh.');
+ c.mine=mine.filter(w=>w.gift_year===YEAR);c.shop=shop.filter(g=>g.gift_year===YEAR);
+ const current=$('filter').value,previous=$('addrecipient').value,names=[...new Set(c.shop.map(g=>g.recipient))].sort();
+ $('filter').replaceChildren(new Option('All recipients',''),...names.map(n=>new Option(n,n)));$('filter').value=names.includes(current)?current:'';
+ const opts=directory.filter(r=>typeof r.recipient==='string'&&norm(r.recipient)!==norm(c.name));
+ $('addrecipient').replaceChildren(new Option('Choose recipient',''),...opts.map(r=>new Option(r.recipient,r.recipient)));
+ if(opts.some(r=>r.recipient===previous))$('addrecipient').value=previous;
+ c.ready=true;render(c);
+}
+async function mutate(c,name,args,onSaved){
+ if(!active(c)||c.busy||!c.ready)return;
+ c.busy=true;++c.read;msg('');render(c);
+ try{
+   await rpc(c,name,args);if(!active(c))return;onSaved?.();msg('Saved.');
+   try{await load(c)}catch{if(active(c))msg('Saved. Tap Refresh to update the list.')}
+ }catch{if(active(c))msg('TEST did not confirm this request. Refresh before retrying.')}
+ finally{if(active(c)){c.busy=false;render(c)}}
+}
+async function initialize(c){
+ if(!active(c)||c.initializing)return;c.initializing=true;render(c);
+ try{
+  const name=await rpc(c,'christmas_test_viewer_name');
+  if(!active(c))return;
+  if(typeof name!=='string'||!name.trim()){msg('This account is not a registered TEST family member.');await signOut(true);return}
+  c.name=name;$('who').textContent='Signed in as '+name;render(c);await load(c);
+ }catch{if(active(c))msg('Could not load the TEST account. Refresh or sign out and try again.')}
+ finally{if(active(c)){c.initializing=false;render(c)}}
+}
+function adopt(session){
+ if(session?.user?.id&&context?.id===session.user.id){context.token=session.access_token;return}
+ context?.controller.abort();context=null;clear();
+ if(!session?.user?.id||authBusy==='out')return;
+ msg('');
+ const c={id:session.user.id,token:session.access_token,controller:new AbortController(),name:'',mine:[],shop:[],read:0,busy:false,ready:false,pending:new Map()};
+ context=c;$('login').hidden=true;$('app').hidden=false;$('who').textContent='Checking TEST membership…';render(c);
+ setTimeout(()=>{if(active(c))void initialize(c)},0);
+}
+async function signOut(keepNotice=false){
+ if(authBusy==='out')return;
+ authBusy='out';adopt(null);controls('signin',true);$('signin').reset();
+ try{authOK(await db.auth.signOut({scope:'local'}));if(!keepNotice)msg('Signed out.')}
+ catch{msg('Sign-out was not confirmed. The screen is cleared. Reload to retry.');return}
+ authBusy=null;controls('signin',false);
+}
+function bind(){
+ $('signin').onsubmit=async e=>{
+   e.preventDefault();if(authBusy||context)return;authBusy='in';msg('');
+   const form=e.currentTarget,f=new FormData(form);controls('signin',true);
+   try{
+     const result=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});
+     authOK(result);form.reset();if(!context&&result.data.session)adopt(result.data.session);
+   }catch{msg('Sign-in failed. Check your TEST credentials.')}
+   finally{if(authBusy==='in'){authBusy=null;controls('signin',false)}}
+ };
+ $('logout').onclick=()=>void signOut();
+ $('refresh').onclick=async()=>{
+   const c=context;if(!active(c)||c.busy)return;msg('');
+   if(!c.name){await initialize(c);return}
+   try{await load(c)}catch{if(active(c))msg('Could not refresh TEST. Try again.')}
+ };
+ $('mytab').onclick=()=>tab(true);$('shoptab').onclick=()=>tab(false);
+ $('filter').onchange=$('statusfilter').onchange=()=>{if(active(context))renderShop(context)};
+ $('wish').onsubmit=e=>{
+   e.preventDefault();const c=context,form=e.currentTarget;if(!active(c)||c.busy||!c.ready)return;
+   try{const f=new FormData(form);void mutate(c,'christmas_test_add_wish',fields(f.get('item_name'),f.get('estimated_price'),f.get('shopping_link')),()=>form.reset())}
+   catch(e){if(active(c))msg(e.message)}
+ };
+ $('add').onsubmit=e=>{
+   e.preventDefault();const c=context,form=e.currentTarget;if(!active(c)||c.busy||!c.ready)return;
+   try{
+     const f=new FormData(form),recipient=clean(f.get('recipient'));
+     if(!recipient||norm(recipient)===norm(c.name))throw Error('Choose another family recipient.');
+     const args={p_recipient:recipient,...fields(f.get('gift_name'),f.get('price'),f.get('shopping_link'))}, fingerprint=JSON.stringify(args);
+     let request=c.pending.get(fingerprint);if(!request){request=crypto.randomUUID();c.pending.set(fingerprint,request)}
+     void mutate(c,'christmas_test_add_surprise',{...args,p_request_id:request},()=>{c.pending.delete(fingerprint);form.reset()});
+   }catch(e){if(active(c))msg(e.message)}
+ };
+}
+function countdown(){
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.max(0,Math.ceil((Date.UTC(YEAR,11,25)-today)/86400000));
+ $('countdown').textContent=days?days+' days until Christmas ✦':'Merry Christmas! ✦';
+}
+async function boot(){
+ countdown();setInterval(countdown,60000);clear();controls('signin',true);
+ if(REVIEW_ONLY){msg('Review copy only. Not connected.');return}
+ if(!window.isSecureContext||location.origin!==TEST_SITE||![TEST_PATH,TEST_PATH+'index.html'].includes(location.pathname)||
+    new URL(TEST_URL).origin!=='https://yphmamaglgwhylznknhi.supabase.co'||!/^sb_publishable_[a-zA-Z0-9_-]+$/.test(TEST_KEY)){
+   msg('Stopped. This page is only for the approved Christmas TEST site.');return;
+ }
+ try{
+   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+   db=createClient(TEST_URL,TEST_KEY,{auth:{storageKey:'christmas-hq-test-v4',detectSessionInUrl:false}});
+   bind();
+   db.auth.onAuthStateChange((event,session)=>{if(authBusy==='out')return;adopt(session);if(event==='INITIAL_SESSION')controls('signin',false)});
+ }catch{msg('Could not start TEST sign-in. Reload to try again.')}
+}
+void boot();
 </script></body></html>
